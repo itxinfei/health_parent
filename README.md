@@ -6,7 +6,7 @@
   <a href="https://gitee.com/itxinfei/xfjk/stargazers"><img src="https://gitee.com/itxinfei/xfjk/badge/star.svg?theme=gvp" alt="star"></a>
   <a href="https://gitee.com/itxinfei/xfjk/members"><img src="https://gitee.com/itxinfei/xfjk/badge/fork.svg?theme=gvp" alt="fork"></a>
   <img src="https://img.shields.io/badge/JDK-25-orange.svg" alt="jdk">
-  <img src="https://img.shields.io/badge/Spring%20Boot-4.1.3-6DB33F.svg?logo=springboot&logoColor=white" alt="spring">
+  <img src="https://img.shields.io/badge/Spring%20Boot-4.0.10-6DB33F.svg?logo=springboot&logoColor=white" alt="spring">
   <img src="https://img.shields.io/badge/MyBatis--Plus-3.5-red.svg" alt="mp">
   <img src="https://img.shields.io/badge/MySQL-8.4-4479A1.svg?logo=mysql&logoColor=white" alt="mysql">
   <img src="https://img.shields.io/badge/Redis-7-DC382D.svg?logo=redis&logoColor=white" alt="redis">
@@ -84,7 +84,7 @@ xfjk/
 |---|---|
 | 底座 | [RuoYi-Vue-Plus](https://gitee.com/dromara/RuoYi-Vue-Plus)（MIT） |
 | JDK | 25 |
-| 框架 | Spring Boot 4.1.3 |
+| 框架 | Spring Boot 4.0.10 |
 | 认证 | Sa-Token + JWT |
 | ORM | MyBatis-Plus |
 | 数据库 | MySQL 8.4.13 LTS（tag 写死补丁号） |
