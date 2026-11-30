@@ -73,6 +73,8 @@ node_modules/
 /docs/**/*.md
 !/docs/README.md
 !/docs/README.en.md
+!/docs/wiki/
+!/docs/wiki/*.md
 /docs/benchmarks/
 /docs/evidence/
 /docs/**/*.sql

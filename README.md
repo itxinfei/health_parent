@@ -11,11 +11,14 @@
   <a href="https://gitee.com/itxinfei/xfjk/members"><img src="https://gitee.com/itxinfei/xfjk/badge/fork.svg?theme=gvp" alt="fork"></a>
   <img src="https://img.shields.io/badge/JDK-25-orange.svg" alt="jdk">
   <img src="https://img.shields.io/badge/Spring%20Boot-4.0.10-6DB33F.svg?logo=springboot&logoColor=white" alt="spring">
-  <img src="https://img.shields.io/badge/MyBatis--Plus-3.5-red.svg" alt="mp">
-  <img src="https://img.shields.io/badge/MySQL-8.4-4479A1.svg?logo=mysql&logoColor=white" alt="mysql">
-  <img src="https://img.shields.io/badge/Redis-7-DC382D.svg?logo=redis&logoColor=white" alt="redis">
+  <img src="https://img.shields.io/badge/MyBatis--Plus-3.5.18.1-2176AE.svg" alt="mp">
+  <img src="https://img.shields.io/badge/MySQL-8.4.13-4479A1.svg?logo=mysql&logoColor=white" alt="mysql">
+  <img src="https://img.shields.io/badge/Redis-8.10.3-DC382D.svg?logo=redis&logoColor=white" alt="redis">
   <img src="https://img.shields.io/badge/%E4%B8%9A%E5%8A%A1-%E4%BD%93%E6%A3%80%E9%A2%84%E7%BA%A6%20%7C%20%E5%81%A5%E5%BA%B7%E8%AF%84%E4%BC%B0-important.svg" alt="business">
   <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license">
+  <a href="https://gitee.com/itxinfei/xfjk/releases"><img src="https://img.shields.io/badge/release-v3.0.0-6DB33F.svg" alt="release"></a>
+  <a href="https://github.com/itxinfei/xfjk"><img src="https://img.shields.io/badge/GitHub-mirror-181717.svg?logo=github" alt="github"></a>
+  <a href="https://itxinfei.github.io/xfjk/"><img src="https://img.shields.io/badge/%E9%A1%B9%E7%9B%AE%E5%AE%98%E7%BD%91-GitHub%20Pages-E1642B.svg" alt="site"></a>
 </p>
 
 <p align="center">
@@ -28,7 +31,9 @@
   <a href="#三模块结构">模块</a> ·
   <a href="#五快速开始">快速开始</a> ·
   <a href="#六常见问题">常见问题</a> ·
-  <a href="https://gitee.com/itxinfei/xfjk/releases">版本发布</a>
+  <a href="https://gitee.com/itxinfei/xfjk/releases">版本发布</a> ·
+  <a href="https://itxinfei.github.io/xfjk/">项目官网</a> ·
+  <a href="docs/wiki/README.md"> Wiki</a>
 </p>
 
 ---
@@ -107,7 +112,7 @@ mvn clean package -DskipTests
 java -jar xfjk-admin/target/xfjk-admin.jar
 ```
 
-需求与开发规范见 [`docs/requirements/README.md`](docs/requirements/README.md)；**版本基线（锁死，禁止回退）** 见 [`docs/技术选型与版本基线.md`](docs/技术选型与版本基线.md)；配置说明在 `docs/requirements/` 与 `script/` 下。
+环境准备与建库步骤见 [Wiki · 快速开始](docs/wiki/01-快速开始.md)；**版本基线与仓库约定（锁死，禁止回退）** 见 [AGENTS.md](AGENTS.md)；服务器部署见 [Wiki · 部署与运维](docs/wiki/02-部署与运维.md)。
 
 ## 六、常见问题
 
@@ -153,3 +158,9 @@ Apache-2.0，见 [LICENSE](LICENSE)。
   <a href="https://qm.qq.com/cgi-bin/qm/qr?k=0&group_code=661543188"><img src="https://img.shields.io/badge/QQ%E7%BE%A4-661543188-blue.svg?logo=tencentqq&logoColor=white" alt="QQ群"></a>
   <a href="mailto:747011882@qq.com"><img src="https://img.shields.io/badge/email-747011882%40qq.com-orange.svg" alt="email"></a>
 </p>
+
+---
+
+- 仓库：<https://gitee.com/itxinfei/xfjk>
+- 项目官网（GitHub Pages）：<https://itxinfei.github.io/xfjk/>
+- GitHub 镜像：<https://github.com/itxinfei/xfjk>

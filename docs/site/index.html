@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>心飞健康 · XinFei Health — 体检中心业务后台</title>
+<meta name="description" content="心飞健康 xfjk：体检预约与健康评估两条业务线共用一个库，体检中心的业务后台。">
+<link rel="icon" href="banner.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <div class="nav-logo">心飞健康 <span class="nav-logo-sub">XINFEI HEALTH</span></div>
+    <nav class="nav-links">
+      <a href="#features">业务能力</a>
+      <a href="#runtime">运行形态</a>
+      <a href="#quickstart">快速上手</a>
+      <a href="#docs">文档</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-outline" href="https://gitee.com/itxinfei/xfjk">Gitee</a>
+      <a class="btn btn-primary" href="https://itxinfei.github.io/xfjk/">项目官网</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="badges">
+        <span class="tag">JDK 25</span>
+        <span class="tag">Spring Boot 4.0.10</span>
+        <span class="tag">MyBatis-Plus</span>
+        <span class="tag">Apache-2.0</span>
+      </div>
+      <h1>体检中心的业务后台</h1>
+      <p class="lead">从检查项维护、套餐配置、预约排期，到报告生成、危急值提醒和健康评估——体检预约与健康评估两条线共用一个库，数据不用来回导。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://gitee.com/itxinfei/xfjk/releases/tag/v3.0.0">下载 v3.0.0 部署工具包</a>
+        <a class="btn btn-outline" href="https://gitee.com/itxinfei/xfjk">查看源码</a>
+      </div>
+      <div class="stats">
+        <div><div class="num">2</div><div class="lab">业务线</div></div>
+        <div><div class="num">22</div><div class="lab">业务控制器</div></div>
+        <div><div class="num">103</div><div class="lab">数据表（SQL 去重）</div></div>
+        <div><div class="num">51</div><div class="lab">单元测试</div></div>
+      </div>
+    </div>
+    <figure class="hero-shot">
+      <img src="banner.png" alt="心飞健康 banner：套餐配置 · 预约排期 · 报告生成 · 危急值提醒">
+      <figcaption>体检预约 + 健康评估，一次体检的数据既能出报告，也能进评估。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">FEATURES</span>
+      <h2>业务能力</h2>
+      <p>通用后台给不了的行业规矩，在业务层一条一条磨出来。</p>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>体检预约</h3>
+        <p>检查项 / 检查组 / 套餐维护；预约设置、每日容量与禁约规则；下单、改约、取消、到检登记；报告查询与统计；危急值标记提醒；短信通知；会员档案与历史记录。</p>
+      </div>
+      <div class="card">
+        <h3>健康评估</h3>
+        <p>量表、问卷、题目、选项成套管理；按答案算分落到人群分类；评估结果按档输出；每档对应一组可执行建议，直接印进报告。链路全程无人工干预。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="runtime">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">RUNTIME</span>
+      <h2>运行形态与端口</h2>
+      <p>单体多模块部署，依赖全部容器化，端口约定如下。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>组件</th><th>端口</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>管理端 admin</td><td>8080</td><td><code>xfjk-admin</code> 默认监听</td></tr>
+          <tr><td>后端 dev profile</td><td>8083</td><td>前后端分离开发用，避开前端 8080</td></tr>
+          <tr><td>前端 dev server</td><td>8080</td><td>Node 20+</td></tr>
+          <tr><td>SnailJob 控制台 / 通信</td><td>8800 / 17888</td><td>定时任务调度</td></tr>
+          <tr><td>Spring Boot Admin</td><td>9090</td><td>实例监控</td></tr>
+          <tr><td>MinIO 控制台 / S3 API</td><td>9001 / 9005</td><td>对象存储，报告附件等</td></tr>
+          <tr><td>后端容器</td><td>8180</td><td>Dockerfile 暴露端口</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="quickstart">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">QUICKSTART</span>
+      <h2>快速上手</h2>
+      <p>环境：JDK 25、Maven 3.9+、MySQL 8.4.13、Redis 7.4+。</p>
+    </div>
+<pre><code>git clone https://gitee.com/itxinfei/xfjk.git
+cd xfjk
+
+# 建库导数据（中文脚本必须显式指定 utf8mb4）
+mysql -h 192.168.20.88 -u root -p \
+  -e "CREATE DATABASE IF NOT EXISTS xfjk DEFAULT CHARSET utf8mb4 COLLATE utf8mb4_general_ci;"
+mysql -h 192.168.20.88 -u root -p --default-character-set=utf8mb4 \
+  xfjk &lt; docs/sql/01-schema.sql
+
+# 打包启动
+mvn clean package -DskipTests
+java -jar xfjk-admin/target/xfjk-admin.jar</code></pre>
+    <div class="notice">
+      数据库名是 <code>xfjk</code>。仓库自带的 Docker Compose 里 <code>MYSQL_DATABASE</code> 写的是底座默认的 <code>ry-vue</code>，首次部署记得改成 <code>xfjk</code>，或手工补建库再导 SQL。
+    </div>
+  </div>
+</section>
+
+<section class="section" id="docs">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">DOCS</span>
+      <h2>文档</h2>
+      <p>Gitee Wiki 页面需手动开启后粘贴仓库内 <code>docs/wiki/</code> 内容（Wiki 无开放写入接口）。</p>
+    </div>
+    <ul class="entry-list">
+      <li><a href="https://gitee.com/itxinfei/xfjk/tree/master/docs/wiki"><span class="t">Wiki 索引</span><span class="d">docs/wiki/README.md</span></a></li>
+      <li><a href="https://gitee.com/itxinfei/xfjk/tree/master/docs/wiki"><span class="t">01 · 快速开始</span><span class="d">环境、建库、本地启动</span></a></li>
+      <li><a href="https://gitee.com/itxinfei/xfjk/tree/master/docs/wiki"><span class="t">02 · 部署与运维</span><span class="d">Compose、部署工具包、排障</span></a></li>
+      <li><a href="https://gitee.com/itxinfei/xfjk/tree/master/docs/wiki"><span class="t">03 · 二次开发</span><span class="d">模块结构、门禁、测试规范</span></a></li>
+      <li><a href="https://gitee.com/itxinfei/xfjk/blob/master/AGENTS.md"><span class="t">AGENTS.md</span><span class="d">版本基线与仓库约定</span></a></li>
+      <li><a href="https://gitee.com/itxinfei/xfjk/releases"><span class="t">版本发布</span><span class="d">v3.0.0 · 含部署工具包附件</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div>
+      仓库：<a href="https://gitee.com/itxinfei/xfjk">gitee.com/itxinfei/xfjk</a>
+      　项目官网：<a href="https://itxinfei.github.io/xfjk/">GitHub Pages</a>
+      　GitHub 镜像：<a href="https://github.com/itxinfei/xfjk">itxinfei/xfjk</a>
+    </div>
+    <div>作者：心飞为你飞（itxinfei） · Apache-2.0，底座 RuoYi-Vue-Plus 遵循 MIT</div>
+  </div>
+</footer>
+
+</body>
+</html>

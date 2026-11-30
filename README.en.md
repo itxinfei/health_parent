@@ -76,7 +76,7 @@ See the [upstream project](https://gitee.com/dromara/RuoYi-Vue-Plus) and [docs](
 mvn clean package -DskipTests
 ```
 
-Schema scripts and configuration are under `docs/requirements/` and `script/`; see [`docs/requirements/README.md`](docs/requirements/README.md).
+Setup and schema import steps are in the [Wiki · Quick Start](docs/wiki/01-快速开始.md); version baseline and repo conventions in [AGENTS.md](AGENTS.md).
 
 ## 5. License
 
