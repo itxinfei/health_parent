@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/brand/banner.png" alt="心飞健康 · XINFEI HEALTH" width="100%">
+</p>
+
 <h1 align="center">心飞健康 · xfjk</h1>
 
 <h4 align="center">体检中心的业务后台 —— 从检查项维护到危急值提醒，一条链路走通</h4>
