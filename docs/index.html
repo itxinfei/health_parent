@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>心飞健康 · xfjk — 体检中心业务后台</title>
+<meta name="description" content="心飞健康（xfjk）：体检中心的业务后台，从检查项维护、套餐配置、预约排期到报告生成、危急值提醒与健康评估一条链路。JDK 25 / Spring Boot 4.0.10 / Sa-Token / MySQL 8.4.13，Apache-2.0。">
+<style>
+:root{
+  --brand:#12A594;
+  --brand-deep:#0B7A6E;
+  --alert:#C0392B;
+  --bg:#FFFFFF;
+  --surface:#FAFCFB;
+  --ink:#10201D;
+  --muted:#5A6B67;
+  --line:#DFEAE7;
+  --line-soft:#EDF4F2;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --font:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:ui-monospace,"JetBrains Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:2px}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding-left:var(--s5);padding-right:var(--s5)}
+.mono{font-family:var(--mono)}
+
+/* 顶栏 */
+.nav{background:var(--bg);border-bottom:2px solid var(--brand)}
+.nav-inner{display:flex;align-items:center;gap:var(--s5);min-height:60px;flex-wrap:wrap;padding-top:var(--s3);padding-bottom:var(--s3)}
+.brand{display:flex;align-items:baseline;gap:var(--s2);color:var(--ink);font-weight:700;font-size:18px}
+.brand:hover{text-decoration:none;color:var(--ink)}
+.brand .tag{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--brand-deep);border:1px solid var(--line);border-radius:2px;padding:2px 6px}
+.nav-links{display:flex;gap:var(--s5);margin-left:auto;font-size:14px}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:var(--s2);font-size:14px;line-height:1;padding:var(--s3) var(--s4);border-radius:2px;border:1px solid transparent;cursor:pointer;font-family:var(--font)}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-deep);color:#fff;text-decoration:none}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:var(--bg)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand-deep);text-decoration:none}
+.btn-sm{padding:var(--s2) var(--s3);font-size:13px}
+
+/* Hero */
+.hero{padding-top:var(--s9);padding-bottom:var(--s8)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:var(--s8);align-items:start}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--brand-deep);text-transform:uppercase}
+h1{font-size:42px;line-height:1.25;margin:var(--s3) 0 var(--s4);letter-spacing:-.01em}
+.lead{font-size:18px;color:var(--muted);margin:0 0 var(--s5);max-width:56ch}
+.stats{display:flex;flex-wrap:wrap;gap:var(--s6);margin:0 0 var(--s6);padding:0;list-style:none}
+.stats li{display:flex;flex-direction:column;gap:var(--s1);border-left:1px solid var(--line);padding-left:var(--s4)}
+.stats .num{font-family:var(--mono);font-size:30px;line-height:1.15;color:var(--brand-deep)}
+.stats .lab{font-size:13px;color:var(--muted)}
+.cta-row{display:flex;flex-wrap:wrap;gap:var(--s3);margin-bottom:var(--s5)}
+.url-row{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:var(--s4)}
+.url-row a{color:var(--ink);font-weight:600;font-family:var(--mono);font-size:12px}
+
+/* 指标轴图 */
+.axis-card{background:var(--surface);border:1px solid var(--line);padding:var(--s5);min-width:0}
+.axis-title{display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:var(--s4);font-family:var(--mono)}
+.axis-title b{color:var(--ink);font-weight:600}
+.axis-svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:var(--s4);margin-top:var(--s4);padding-top:var(--s3);border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:var(--s2)}
+.legend i{display:inline-block;width:16px;height:2px;background:var(--brand)}
+.legend i.dash{height:0;border-top:2px dashed var(--alert);background:none;width:16px}
+.legend i.pt{width:8px;height:8px;border-radius:50%;background:var(--alert)}
+.axis-note{font-size:12px;color:var(--muted);margin-top:var(--s3)}
+
+/* 区块 */
+.section{padding-top:var(--s8);padding-bottom:var(--s8);border-top:1px solid var(--line)}
+.section-head{max-width:720px;margin-bottom:var(--s6)}
+h2{font-size:30px;line-height:1.3;margin:var(--s2) 0 var(--s3)}
+.section-head p{color:var(--muted);margin:0}
+
+/* 能力卡 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--s4)}
+.card{background:var(--bg);border:1px solid var(--line);padding:var(--s5);min-width:0}
+.card h3{display:flex;align-items:center;gap:var(--s2);font-size:17px;margin:0 0 var(--s2)}
+.card h3 svg{flex:none}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card .kv{margin-top:var(--s3);padding-top:var(--s3);border-top:1px dashed var(--line);font-size:12px;color:var(--muted);font-family:var(--mono);line-height:1.8}
+
+/* 纵向链路 */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline:before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.timeline li{position:relative;padding:0 0 var(--s5) 56px;min-width:0}
+.timeline li:last-child{padding-bottom:0}
+.timeline .node{position:absolute;left:0;top:2px;width:40px;height:40px;border-radius:50%;background:var(--bg);border:2px solid var(--brand);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;color:var(--brand-deep)}
+.timeline li.alert .node{border-color:var(--alert);color:var(--alert)}
+.timeline h3{font-size:17px;margin:var(--s2) 0 var(--s2)}
+.timeline p{margin:0;font-size:14px;color:var(--muted);max-width:70ch}
+.chain-note{margin-top:var(--s5);font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:var(--s4)}
+
+/* 技术栈 */
+.badges{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.badge{font-family:var(--mono);font-size:13px;padding:var(--s2) var(--s3);border:1px solid var(--line);background:var(--bg);color:var(--ink);white-space:nowrap}
+.badge.dim{color:var(--muted)}
+
+/* 快速开始 */
+.start{background:var(--surface);border:1px solid var(--line);padding:var(--s5)}
+.start ol{margin:0 0 var(--s4);padding-left:var(--s5);color:var(--muted);font-size:14px}
+.start ol li{margin-bottom:var(--s2)}
+.code{position:relative;background:#0F2A25;padding:var(--s5);overflow:auto}
+.code pre{margin:0;color:#D9EFEA;font-family:var(--mono);font-size:13px;line-height:1.7;white-space:pre}
+.copy-btn{position:absolute;top:var(--s3);right:var(--s3);font-family:var(--mono);font-size:12px;color:#D9EFEA;background:transparent;border:1px solid #2F5A52;border-radius:2px;padding:var(--s1) var(--s3);cursor:pointer}
+.copy-btn:hover{border-color:var(--brand);color:#fff}
+
+/* 页脚 */
+.footer{padding-top:var(--s7);padding-bottom:var(--s7);background:var(--surface);border-top:2px solid var(--brand)}
+.footer-grid{display:flex;flex-wrap:wrap;gap:var(--s5);justify-content:space-between;align-items:flex-start}
+.footer h4{font-size:13px;margin:0 0 var(--s3);color:var(--muted);font-weight:600}
+.footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s2);font-size:14px}
+.footer .license{font-size:13px;color:var(--muted);max-width:46ch}
+.footer .license b{color:var(--ink)}
+
+@media (max-width:1280px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:var(--s6)}
+}
+@media (max-width:768px){
+  .wrap{padding-left:var(--s4);padding-right:var(--s4)}
+  h1{font-size:30px}
+  .lead{font-size:16px}
+  .hero{padding-top:var(--s7);padding-bottom:var(--s6)}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:var(--s6)}
+  .section{padding-top:var(--s6);padding-bottom:var(--s6)}
+  h2{font-size:24px}
+  .nav-links{display:none}
+  .stats{gap:var(--s4)}
+  .stats li{padding-left:var(--s3)}
+  .stats .num{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">心飞健康<span class="tag">xfjk</span></a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#cap">核心能力</a>
+      <a href="#flow">业务链路</a>
+      <a href="#tech">技术栈</a>
+      <a href="#start">快速开始</a>
+    </nav>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/itxinfei/xfjk" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">XINFEI HEALTH · 体检中心后台</span>
+      <h1>从检查项维护<br>到危急值提醒，一条链路走通</h1>
+      <p class="lead">体检中心的业务后台。项目与套餐怎么拼、预约怎么卡每日容量、报告里出现危急值往哪儿推、客户拿走一份什么评估——这些通用后台给不了，都在业务层一条条磨。</p>
+      <ul class="stats">
+        <li><span class="num">22</span><span class="lab">业务控制器（预约 14 + 评估 8）</span></li>
+        <li><span class="num">2</span><span class="lab">条业务线共用一个库</span></li>
+        <li><span class="num">2</span><span class="lab">层接口（管理端 / 移动端）</span></li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://xfjk.pages.dev/" target="_blank" rel="noopener">打开 Cloudflare Pages 演示站</a>
+        <a class="btn btn-ghost" href="https://github.com/itxinfei/xfjk" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="url-row">
+        <span>GitHub Pages：<a href="https://itxinfei.github.io/xfjk/" target="_blank" rel="noopener">https://itxinfei.github.io/xfjk/</a></span>
+        <span>Cloudflare Pages：<a href="https://xfjk.pages.dev/" target="_blank" rel="noopener">https://xfjk.pages.dev/</a></span>
+      </div>
+    </div>
+
+    <div>
+      <div class="axis-card" role="img" aria-label="体检指标轴与危急值拐点示意图">
+        <div class="axis-title"><b>体检指标轴 · 单项趋势</b><span>单位：mmol/L</span></div>
+        <svg class="axis-svg" viewBox="0 0 460 260" aria-hidden="true">
+          <line x1="40" y1="16" x2="40" y2="216" stroke="#DFEAE7" stroke-width="1"/>
+          <line x1="40" y1="216" x2="440" y2="216" stroke="#DFEAE7" stroke-width="1"/>
+          <g stroke="#EDF4F2" stroke-width="1">
+            <line x1="40" y1="66" x2="440" y2="66"/>
+            <line x1="40" y1="116" x2="440" y2="116"/>
+            <line x1="40" y1="166" x2="440" y2="166"/>
+          </g>
+          <line x1="40" y1="96" x2="440" y2="96" stroke="#C0392B" stroke-width="1" stroke-dasharray="5 5"/>
+          <text x="436" y="88" text-anchor="end" font-size="11" fill="#C0392B" font-family="ui-monospace,Consolas,monospace">危急值上限</text>
+          <polyline points="60,150 120,132 180,140 240,108 300,74 360,52 420,40" fill="none" stroke="#12A594" stroke-width="2"/>
+          <circle cx="60" cy="150" r="3.5" fill="#FFFFFF" stroke="#12A594" stroke-width="2"/>
+          <circle cx="120" cy="132" r="3.5" fill="#FFFFFF" stroke="#12A594" stroke-width="2"/>
+          <circle cx="180" cy="140" r="3.5" fill="#FFFFFF" stroke="#12A594" stroke-width="2"/>
+          <circle cx="240" cy="108" r="3.5" fill="#FFFFFF" stroke="#12A594" stroke-width="2"/>
+          <circle cx="300" cy="74" r="3.5" fill="#FFFFFF" stroke="#12A594" stroke-width="2"/>
+          <circle cx="360" cy="52" r="4.5" fill="#C0392B"/>
+          <circle cx="420" cy="40" r="4.5" fill="#C0392B"/>
+          <text x="360" y="34" text-anchor="middle" font-size="11" fill="#C0392B" font-family="ui-monospace,Consolas,monospace">越限即标记</text>
+          <g font-size="10" fill="#5A6B67" font-family="ui-monospace,Consolas,monospace">
+            <text x="60" y="232" text-anchor="middle">第 1 次</text>
+            <text x="180" y="232" text-anchor="middle">第 3 次</text>
+            <text x="300" y="232" text-anchor="middle">第 5 次</text>
+            <text x="420" y="232" text-anchor="middle">第 7 次</text>
+          </g>
+        </svg>
+        <div class="legend">
+          <span><i></i>指标曲线</span>
+          <span><i class="dash"></i>危急值阈值</span>
+          <span><i class="pt"></i>越限点，触发提醒</span>
+        </div>
+      </div>
+      <p class="axis-note">示意图，非真实检测数据。真实的阈值与提醒口径由业务配置决定。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cap">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">CAPABILITIES</span>
+      <h2>核心能力</h2>
+      <p>两条业务线：体检预约与健康评估。预约线管到报告与危急值，评估线从问卷算到分档建议。</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <h3><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#12A594" stroke-width="1.5" aria-hidden="true"><path d="M3 2h12v14l-3-2-3 2-3-2-3 2z"/><path d="M6.5 6.5h5M6.5 9.5h5"/></svg>项目维护</h3>
+        <p>检查项、检查组、套餐三层结构，套餐按检查组按需组合，新增项目不必改表。</p>
+        <div class="kv">检查项 → 检查组 → 套餐</div>
+      </article>
+      <article class="card">
+        <h3><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#12A594" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="12" rx="1"/><path d="M2.5 7h13M6 2v3M12 2v3M5.5 10.5l2 2 3.5-3.5"/></svg>排期与预约</h3>
+        <p>预约设置、每日人数上限、禁约规则；下单、改约、取消、到检登记都在同一套状态里。</p>
+        <div class="kv">容量上限 · 禁约规则 · 改约／取消</div>
+      </article>
+      <article class="card">
+        <h3><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#12A594" stroke-width="1.5" aria-hidden="true"><path d="M9 1.8l2 4.2 4.6.6-3.4 3.2.9 4.6L9 12.2l-4.1 2.2.9-4.6L2.4 6.6 7 6z"/></svg>报告与危急值</h3>
+        <p>报告查询与统计；指标越出阈值即标记危急值并提醒医生，不等报告签发才被动发现。</p>
+        <div class="kv">报告查询 · 报告统计 · 危急值标记</div>
+      </article>
+      <article class="card">
+        <h3><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#12A594" stroke-width="1.5" aria-hidden="true"><path d="M9 16s6-4.6 6-9A6 6 0 0 0 3 7c0 4.4 6 9 6 9z"/><circle cx="9" cy="7" r="2"/></svg>健康评估</h3>
+        <p>量表、问卷、题目、选项成套管理；按答案算分落到人群分类，每档输出一组可执行建议。</p>
+        <div class="kv">算分 → 分档 → 建议，中间不人工干预</div>
+      </article>
+      <article class="card">
+        <h3><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#12A594" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3.5" width="14" height="11" rx="1.5"/><path d="M2.5 5l6.5 5 6.5-5"/></svg>通知与会员</h3>
+        <p>预约确认、到检提醒走短信下发；会员档案把历史体检记录串起来，供报告与评估共用。</p>
+        <div class="kv">一次体检的数据同时出报告、进评估</div>
+      </article>
+      <article class="card">
+        <h3><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#12A594" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="2.5" width="13" height="13" rx="1.5"/><path d="M5.5 6.5h7M5.5 9.5h7M5.5 12.5h4"/></svg>两层接口</h3>
+        <p>管理端看全部、能改；移动端只看自己的、只能提交。权限模型分开，避免满地 isAdmin 分支。</p>
+        <div class="kv">xfjk-admin 与 xfjk-app 鉴权相互独立</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="flow">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">FLOW</span>
+      <h2>业务链路</h2>
+      <p>体检预约主链路的实际顺序，从项目维护走到危急值提醒。</p>
+    </div>
+    <ol class="timeline">
+      <li><span class="node">01</span><h3>维护项目与套餐</h3><p>先有检查项与检查组，再把检查组拼成套餐。套餐卖的是组合，不是单个项目。</p></li>
+      <li><span class="node">02</span><h3>排期与容量</h3><p>设预约日期、每日人数上限与禁约规则，超容量的时段不再放号。</p></li>
+      <li><span class="node">03</span><h3>预约与到检</h3><p>下单、改约、取消、到检登记。改约与取消回写排期占用。</p></li>
+      <li><span class="node">04</span><h3>出具报告</h3><p>报告查询与报告统计；会员历史记录作为对照基线。</p></li>
+      <li class="alert"><span class="node">05</span><h3>危急值标记与提醒</h3><p>指标越出阈值即标记并推到医生侧，通知链路同步走短信下发。</p></li>
+      <li><span class="node">06</span><h3>健康评估</h3><p>同一份体检数据进入问卷评估，算分、分档、给建议，可直接印进报告。</p></li>
+    </ol>
+    <p class="chain-note">两条业务线共用一个库：体检出的数据既能出报告，也能进评估，不在两个系统之间导数据。当前进度是体检预约主链路，健康评估模块联调中。</p>
+  </div>
+</section>
+
+<section class="section" id="tech">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">STACK</span>
+      <h2>技术栈</h2>
+      <p>版本取自仓库 README 与构建文件。</p>
+    </div>
+    <div class="badges">
+      <span class="badge">底座 RuoYi-Vue-Plus（MIT）</span>
+      <span class="badge">JDK 25</span>
+      <span class="badge">Spring Boot 4.0.10</span>
+      <span class="badge">Sa-Token + JWT</span>
+      <span class="badge">MyBatis-Plus 3.5.18.1</span>
+      <span class="badge">MySQL 8.4.13 LTS</span>
+      <span class="badge">Redis + Redisson</span>
+      <span class="badge dim">Maven 多模块 × 6</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="start">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">GET STARTED</span>
+      <h2>快速开始</h2>
+      <p>建库脚本在 <span class="mono">script/</span> 下，注意排序规则是 <span class="mono">utf8mb4_0900_ai_ci</span>，MySQL 5.7 会报语法错。</p>
+    </div>
+    <div class="start">
+      <ol>
+        <li>准备 JDK 25、Maven、MySQL 8.4.13、Redis 7.4</li>
+        <li>执行建库脚本</li>
+        <li>改数据源与 Redis 配置，打包启动</li>
+      </ol>
+      <div class="code">
+        <button class="copy-btn" type="button" data-copy="xfjk-code">复制</button>
+<pre id="xfjk-code">mvn clean package -DskipTests
+java -jar xfjk-admin/target/xfjk-admin.jar</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h4>入口</h4>
+      <ul>
+        <li><a href="https://gitee.com/itxinfei/xfjk" target="_blank" rel="noopener">Gitee 仓库</a></li>
+        <li><a href="https://github.com/itxinfei/xfjk" target="_blank" rel="noopener">GitHub 仓库</a></li>
+        <li><a href="https://itxinfei.github.io/xfjk/" target="_blank" rel="noopener">GitHub Pages 本站</a></li>
+        <li><a href="https://xfjk.pages.dev/" target="_blank" rel="noopener">Cloudflare Pages 另一站</a></li>
+      </ul>
+    </div>
+    <div class="license">
+      <h4>许可证</h4>
+      <p><b>Apache-2.0</b>。底座 RuoYi-Vue-Plus 的 MIT 授权继续有效，归属声明见 NOTICE。</p>
+    </div>
+    <div class="license">
+      <h4>已知约束</h4>
+      <p>换 PostgreSQL 需要自己改驱动、方言和建表脚本，分页与批量插入依赖 MyBatis-Plus 方言，别按「改个配置就行」估工。</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var el=document.getElementById(btn.getAttribute('data-copy'));
+      var text=el?el.innerText:'';
+      function done(){btn.textContent='已复制';setTimeout(function(){btn.textContent='复制';},1600);}
+      function fallback(){
+        var r=document.createRange();r.selectNodeContents(el);
+        var s=window.getSelection();s.removeAllRanges();s.addRange(r);done();
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done,fallback);
+      }else{fallback();}
+    });
+  });
+})();
+</script>
+</body>
+</html>
