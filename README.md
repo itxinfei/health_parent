@@ -22,6 +22,14 @@
 </p>
 
 <p align="center">
+  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/xfjk/"><b>🌐 官网</b></a>
+</p>
+
+<p align="center">
+  <b>Cloudflare</b> <a href="https://itxinfei-xfjk.pages.dev/xfjk/"><b>🌐 官网</b></a>
+</p>
+
+<p align="center">
   <b>简体中文</b> · <a href="README.en.md">English</a>
 </p>
 
