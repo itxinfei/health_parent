@@ -4,7 +4,14 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.xinfei</groupId>
+    <parent>
+        <groupId>com.itxinfei</groupId>
+        <artifactId>xinfei-parent</artifactId>
+        <version>1.0.0</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.itxinfei</groupId>
     <artifactId>xfjk-vue-plus</artifactId>
     <version>${revision}</version>
 
@@ -118,7 +125,7 @@
 
             <!-- common 的依赖配置-->
             <dependency>
-                <groupId>com.xinfei</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfjk-common-bom</artifactId>
                 <version>${revision}</version>
                 <type>pom</type>
@@ -319,31 +326,31 @@
             </dependency>
 
             <dependency>
-                <groupId>com.xinfei</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfjk-health-appointment</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <dependency>
-                <groupId>com.xinfei</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfjk-health-assessment</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <dependency>
-                <groupId>com.xinfei</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfjk-system</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <dependency>
-                <groupId>com.xinfei</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfjk-job</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <dependency>
-                <groupId>com.xinfei</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfjk-generator</artifactId>
                 <version>${revision}</version>
             </dependency>
