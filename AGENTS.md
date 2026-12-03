@@ -21,7 +21,7 @@
 
 ## 工装
 
-- JDK：`D:\Program Files\Java\jdk-25.0.3`；Maven：`D:\devops\apache-maven-3.9.16\bin\mvn.cmd`。
+- JDK：`D:\Program Files\Java\jdk-25.0.5.1`；Maven：`D:\devops\apache-maven-3.9.16\bin\mvn.cmd`。
 - 后端 dev：`xfjk-admin` 8083（8081 常被占）；前端 dev：`xfjk-web` 8080（`/dev-api` → 8083）。
 - 跑含中文的 SQL 必须显式 `--default-character-set=utf8mb4`，否则菜单名会双重编码乱码。
 
