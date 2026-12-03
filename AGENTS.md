@@ -14,7 +14,7 @@
 
 ## 代码与门禁
 
-- 包路径：`com.xinfei.health.<module>`；跨模块只经 `service` 接口。
+- 包路径：`com.itxinfei.xfjk.health.<module>`；跨模块只经 `service` 接口。
 - 日期用 `java.time`，禁止 `java.util.Date`（Entity 映射除外）。
 - 提交前跑门禁：`powershell -ExecutionPolicy Bypass -File scripts\check-deny.ps1`，要求 **ERROR 0**。
 - 新测试类须加 `@Tag("dev")`，跑测试用 `-DskipTests=false`（根 pom 默认 `skipTests=true`）。

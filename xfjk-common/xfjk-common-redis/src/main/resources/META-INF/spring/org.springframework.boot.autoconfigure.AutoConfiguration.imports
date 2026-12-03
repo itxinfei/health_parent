@@ -1,2 +1,2 @@
-com.xinfei.common.redis.config.RedisConfig
-com.xinfei.common.redis.config.CacheConfig
+com.itxinfei.xfjk.common.redis.config.RedisConfig
+com.itxinfei.xfjk.common.redis.config.CacheConfig

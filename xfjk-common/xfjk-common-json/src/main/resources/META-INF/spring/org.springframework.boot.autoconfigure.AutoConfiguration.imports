@@ -1,2 +1,2 @@
-com.xinfei.common.json.config.JacksonConfig
-com.xinfei.common.json.config.JsonEnhancementConfig
+com.itxinfei.xfjk.common.json.config.JacksonConfig
+com.itxinfei.xfjk.common.json.config.JsonEnhancementConfig

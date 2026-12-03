@@ -1,5 +1,5 @@
 {
-  "com.xinfei.common.ratelimiter.annotation.RateLimiter@key": {
+  "com.itxinfei.xfjk.common.ratelimiter.annotation.RateLimiter@key": {
     "method": {
       "parameters": true
     }

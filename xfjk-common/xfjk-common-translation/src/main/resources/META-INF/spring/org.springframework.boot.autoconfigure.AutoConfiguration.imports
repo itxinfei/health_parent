@@ -1,6 +1,6 @@
-com.xinfei.common.translation.config.TranslationConfig
-com.xinfei.common.translation.core.impl.DeptNameTranslationImpl
-com.xinfei.common.translation.core.impl.DictTypeTranslationImpl
-com.xinfei.common.translation.core.impl.OssUrlTranslationImpl
-com.xinfei.common.translation.core.impl.UserNameTranslationImpl
-com.xinfei.common.translation.core.impl.NicknameTranslationImpl
+com.itxinfei.xfjk.common.translation.config.TranslationConfig
+com.itxinfei.xfjk.common.translation.core.impl.DeptNameTranslationImpl
+com.itxinfei.xfjk.common.translation.core.impl.DictTypeTranslationImpl
+com.itxinfei.xfjk.common.translation.core.impl.OssUrlTranslationImpl
+com.itxinfei.xfjk.common.translation.core.impl.UserNameTranslationImpl
+com.itxinfei.xfjk.common.translation.core.impl.NicknameTranslationImpl
