@@ -7,10 +7,64 @@
 <meta name="description" content="心飞健康管理后台演示：预约、问诊、医生排班。">
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="../assets/demo.css">
+<style id="demo-login-gate-style">
+  .demo-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:#f5f7fb;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  .demo-gate-card{width:100%;max-width:368px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:26px 24px;box-shadow:0 18px 44px -30px rgba(15,23,42,.35);box-sizing:border-box}
+  .demo-gate-brand{display:flex;align-items:center;gap:10px;color:var(--demo-brand);font-weight:700;font-size:15px}
+  .demo-gate-brand i{display:inline-flex;width:32px;height:32px;border-radius:9px;background:var(--demo-brand);color:#fff;align-items:center;justify-content:center;font-style:normal;font-size:11px;letter-spacing:.02em}
+  .demo-gate h1{margin:18px 0 6px;font-size:21px;line-height:1.32;color:#0f172a}
+  .demo-gate p{margin:0;color:#64748b;font-size:13px;line-height:1.7}
+  .demo-gate .field{display:block;margin-top:14px}
+  .demo-gate .field span{display:block;font-size:12px;color:#475569;margin-bottom:6px}
+  .demo-gate input{width:100%;box-sizing:border-box;height:42px;border:1px solid #cbd5e1;border-radius:9px;padding:0 12px;font-size:15px;color:#0f172a;background:#fff}
+  .demo-gate input:focus{outline:2px solid var(--demo-brand);outline-offset:1px;border-color:var(--demo-brand)}
+  .demo-gate button{width:100%;height:44px;margin-top:18px;border:0;border-radius:9px;background:var(--demo-brand);color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+  .demo-gate button:active{transform:scale(.985)}
+  .demo-gate .err{min-height:18px;margin-top:8px;color:#dc2626;font-size:12px}
+  .demo-gate .note{margin-top:12px;color:#94a3b8;font-size:12px;line-height:1.7}
+</style>
 </head>
 <body>
 <div id="app"></div>
 <script id="demo-data" type="application/json">{"mode":"admin","project":"xfjk","name":"心飞健康","glyph":"MED","brand":"#12A594","subtitle":"互联网医院 · 演示","module":"运营后台","updated":"数据截至 12-02 11:10","menu":["工作台","预约管理","医生排班","处方审核"],"views":[{"title":"工作台","sub":"今日门诊与在线问诊概览","kpis":[{"label":"今日预约","value":"36","unit":"单","delta":"较昨日 +6","tone":"up"},{"label":"在线医生","value":"12","unit":"人"},{"label":"完成问诊","value":"28","unit":"单","delta":"完成率 77.8%"},{"label":"待回复","value":"8","unit":"单","delta":"平均等待 4 分钟","tone":"warn"}],"chart":{"title":"近 7 日问诊量","note":"单位：单","bars":[{"l":"周一","v":28},{"l":"周二","v":34},{"l":"周三","v":31},{"l":"周四","v":38},{"l":"周五","v":42},{"l":"周六","v":26},{"l":"周日","v":36}]},"lines":{"title":"待处理","note":"4 项","items":[{"title":"处方待审核","meta":"3 张 · 含 1 张抗菌药处方","time":"5 分钟前"},{"title":"问诊超时未回复","meta":"2 单 · 等待超过 8 分钟","time":"8 分钟前"},{"title":"退号申请","meta":"1 单 · 用户主动取消","time":"22 分钟前"},{"title":"医生请假申请","meta":"周三下午 · 内科 2 人","time":"1 小时前"}]},"table":{"title":"今日预约","note":"最近 6 条","cols":["预约号","患者","科室","医生","时间","状态"],"rows":[["YY20261202036","张女士","内科","李国华","14:30",{"t":"已确认","tone":"ok"}],["YY20261202035","王先生","骨科","陈志强","14:00",{"t":"已确认","tone":"ok"}],["YY20261202034","刘女士","儿科","周敏","11:20",{"t":"问诊中","tone":"brand"}],["YY20261202033","赵先生","皮肤科","吴海燕","11:00",{"t":"已完成","tone":"ok"}],["YY20261202032","孙女士","内科","李国华","10:40",{"t":"已完成","tone":"ok"}],["YY20261202031","周先生","眼科","郑凯","10:20",{"t":"已取消","tone":"mute"}]]}},{"title":"预约管理","sub":"今日 36 单 · 4 个科室","kpis":[{"label":"待就诊","value":"14","unit":"单"},{"label":"问诊中","value":"4","unit":"单"},{"label":"已完成","value":"16","unit":"单"},{"label":"已取消","value":"2","unit":"单","delta":"取消率 5.6%"}],"table":{"title":"预约列表","note":"按时间","cols":["预约号","患者","手机号","科室","医生","状态"],"rows":[["YY20261202036","张女士","138****6621","内科","李国华",{"t":"待就诊","tone":"warn"}],["YY20261202035","王先生","139****8842","骨科","陈志强",{"t":"待就诊","tone":"warn"}],["YY20261202034","刘女士","137****2205","儿科","周敏",{"t":"问诊中","tone":"brand"}],["YY20261202033","赵先生","135****9931","皮肤科","吴海燕",{"t":"已完成","tone":"ok"}],["YY20261202032","孙女士","136****4478","内科","李国华",{"t":"已完成","tone":"ok"}],["YY20261202031","周先生","188****1120","眼科","郑凯",{"t":"已取消","tone":"mute"}]]}},{"title":"医生排班","sub":"本周 · 18 位医生","kpis":[{"label":"在岗医生","value":"18","unit":"位"},{"label":"今日出诊","value":"12","unit":"位"},{"label":"本周排班","value":"86","unit":"班次"},{"label":"待确认","value":"4","unit":"班次","delta":"需科主任确认","tone":"warn"}],"table":{"title":"今日排班","note":"按科室","cols":["医生","科室","职称","出诊时段","已约","余号"],"rows":[["李国华","内科","主任医师","08:30-12:00 / 14:00-17:30","18","6"],["陈志强","骨科","副主任医师","09:00-12:00","12","3"],["周敏","儿科","主治医师","08:00-16:00","22","8"],["吴海燕","皮肤科","主治医师","09:00-17:00","14","5"],["郑凯","眼科","副主任医师","08:30-12:00","9","4"],["何静","内科","主治医师","14:00-20:00","0","20"]]}},{"title":"处方审核","sub":"今日 42 张 · 待审 3 张","kpis":[{"label":"今日处方","value":"42","unit":"张"},{"label":"待审核","value":"3","unit":"张","delta":"含 1 张抗菌药","tone":"warn"},{"label":"已通过","value":"37","unit":"张"},{"label":"已驳回","value":"2","unit":"张"}],"table":{"title":"待审处方","note":"按开方时间","cols":["处方号","患者","开方医生","药品数","金额","状态"],"rows":[["CF20261202042","张女士","李国华","3","¥86.40",{"t":"待审核","tone":"warn"}],["CF20261202041","王先生","陈志强","2","¥128.00",{"t":"待审核","tone":"warn"}],["CF20261202040","刘女士","周敏","4","¥62.80",{"t":"待审核","tone":"warn"}],["CF20261202039","赵先生","吴海燕","2","¥48.60",{"t":"已通过","tone":"ok"}],["CF20261202038","孙女士","李国华","5","¥156.20",{"t":"已通过","tone":"ok"}],["CF20261202037","周先生","郑凯","1","¥32.00",{"t":"已驳回","tone":"down"}]]}}]}</script>
-<script src="../assets/demo.js"></script>
+<div class="demo-gate" id="demo-login-gate" style="--demo-brand:#12A594">
+  <div class="demo-gate-card">
+    <div class="demo-gate-brand"><i>MED</i>心飞健康 · 管理后台</div>
+    <h1>登录演示环境</h1>
+    <p>演示站需要先登录，账号密码已预填，直接点「立即登录」进入。</p>
+    <label class="field"><span>账号</span><input id="demo-gate-user" value="admin" autocomplete="username"></label>
+    <label class="field"><span>密码</span><input id="demo-gate-pass" type="password" value="123456" autocomplete="current-password"></label>
+    <button id="demo-gate-btn" type="button">立即登录</button>
+    <div class="err" id="demo-gate-err"></div>
+    <p class="note">演示环境 · 心飞软件；数据全部本地虚构，不写入任何后端。</p>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = 'xfjk:admin:authed';
+  var gate = document.getElementById('demo-login-gate');
+  function load() {
+    if (document.getElementById('demo-app-js')) return;
+    var s = document.createElement('script');
+    s.id = 'demo-app-js';
+    s.src = '../assets/demo.js';
+    document.body.appendChild(s);
+  }
+  function login() {
+    var u = document.getElementById('demo-gate-user').value.trim();
+    var p = document.getElementById('demo-gate-pass').value;
+    if (u === 'admin' && p === '123456') {
+      sessionStorage.setItem(KEY, '1');
+      gate.style.display = 'none';
+      load();
+      return;
+    }
+    document.getElementById('demo-gate-err').textContent = '账号或密码不对，演示账号 admin / 123456';
+  }
+  document.getElementById('demo-gate-btn').addEventListener('click', login);
+  gate.addEventListener('keydown', function (e) { if (e.key === 'Enter') login(); });
+  if (sessionStorage.getItem(KEY) === '1') { gate.style.display = 'none'; load(); }
+})();
+</script>
 </body>
 </html>
