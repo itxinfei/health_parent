@@ -115,7 +115,7 @@ xfjk/
 
 ## 五、快速开始
 
-1. 准备 JDK 25、Maven、MySQL 8.4.13、Redis 7.4
+1. 准备 JDK 25、Maven、MySQL 8.4.13、Redis 8.10.3
 2. 执行建库脚本（`script/` 下）
 3. 改数据源与 Redis 配置，打包启动
 
